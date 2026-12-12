@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Sistema Cromático Corporativo — SERVICIOS IG SAS (Doctor Agua) */
+  --color-ig-primary: #0B84C6;
+  --color-ig-abyss: #08263A;
+  --color-ig-mid: #47A7D8;
+  --color-ig-sky: #83C3E6;
+  --color-ig-mist: #EBF5FA;
+  --color-ig-surface: #F8FBFD;
+  --color-ig-slate: #4A606E;
+  --color-ig-white: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ig-white);
+    color: var(--color-ig-abyss);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    caret-color: var(--color-ig-primary);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    color: var(--color-ig-abyss);
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  ::selection {
+    background-color: var(--color-ig-abyss);
+    color: var(--color-ig-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ig-primary);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-ig-surface);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(8, 38, 58, 0.24);
+    border: 2px solid var(--color-ig-surface);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(11, 132, 198, 0.55);
+  }
+}
+
+.tabular-data {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Único momento de movimiento: entrada sobria del titular principal */
+@keyframes hero-rise {
+  from {
+    opacity: 0.25;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-rise {
+    animation: none;
+  }
+}
