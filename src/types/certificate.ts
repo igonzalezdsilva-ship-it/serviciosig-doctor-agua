@@ -38,6 +38,21 @@ export interface CreateCertificateInput {
   observations?: string;
 }
 
+export interface UpdateCertificateInput {
+  clientName: string;
+  nit: string;
+  address: string;
+  city?: string;
+  serviceType?: string;
+  tankType: string;
+  tankCapacityM3: number;
+  residualChlorineMgL: number;
+  executionDate: string;
+  supervisorName: string;
+  healthActNumber?: string;
+  observations?: string;
+}
+
 export interface CertificateStatusInfo {
   status: CertificateLifecycleStatus;
   daysRemaining: number;

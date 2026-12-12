@@ -10,6 +10,7 @@ import { BRAND } from "@/lib/constants";
 import type {
   CreateCertificateInput,
   SanitaryCertificate,
+  UpdateCertificateInput,
 } from "@/types/certificate";
 
 const LOCAL_DATA_FILE = path.join(process.cwd(), "data", "certificates.json");
@@ -264,4 +265,90 @@ export async function createCertificate(
   const updated = [record, ...records];
   await writeLocalStore(updated);
   return record;
+}
+
+export async function updateCertificateByCode(
+  rawCode: string,
+  input: UpdateCertificateInput
+): Promise<SanitaryCertificate | null> {
+  const normalized = decodeURIComponent(rawCode).trim().toUpperCase();
+  if (!normalized) return null;
+
+  const nextWashDate = calculateNextWashDate(input.executionDate);
+  const patchFields = {
+    clientName: input.clientName.trim(),
+    nit: input.nit.trim(),
+    address: input.address.trim(),
+    city: (input.city ?? "Bogotá D.C.").trim(),
+    serviceType: (
+      input.serviceType ?? "Lavado y desinfección de tanques de agua potable"
+    ).trim(),
+    tankType: input.tankType.trim(),
+    tankCapacityM3: Number(input.tankCapacityM3),
+    residualChlorineMgL: Number(input.residualChlorineMgL),
+    executionDate: input.executionDate.trim(),
+    nextWashDate,
+    supervisorName: input.supervisorName.trim(),
+    healthActNumber: (input.healthActNumber ?? BRAND.healthAuthorityAct).trim(),
+    observations: input.observations?.trim() || undefined,
+  };
+
+  const sb = getSupabaseConfig("write");
+  if (sb?.missingServiceKey) {
+    throw new Error(
+      "Falta configurar SUPABASE_SERVICE_ROLE_KEY en las variables de entorno para editar certificados en Supabase."
+    );
+  }
+  if (sb && sb.key) {
+    const res = await fetch(
+      `${sb.url}/rest/v1/certificates?code=eq.${encodeURIComponent(normalized)}`,
+      {
+        method: "PATCH",
+        headers: buildSupabaseHeaders(sb.key, {
+          "Content-Type": "application/json",
+          Prefer: "return=representation",
+        }),
+        body: JSON.stringify({
+          client_name: patchFields.clientName,
+          nit: patchFields.nit,
+          address: patchFields.address,
+          city: patchFields.city,
+          service_type: patchFields.serviceType,
+          tank_type: patchFields.tankType,
+          tank_capacity_m3: patchFields.tankCapacityM3,
+          residual_chlorine_mgl: patchFields.residualChlorineMgL,
+          execution_date: patchFields.executionDate,
+          next_wash_date: patchFields.nextWashDate,
+          supervisor_name: patchFields.supervisorName,
+          health_act_number: patchFields.healthActNumber,
+          observations: patchFields.observations ?? null,
+        }),
+      }
+    );
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(
+        `Supabase updateCertificateByCode failed (${res.status}): ${errText}`
+      );
+    }
+
+    const rows = (await res.json()) as SupabaseCertificateRow[];
+    return rows[0] ? mapSupabaseRow(rows[0]) : null;
+  }
+
+  const records = await readLocalStore();
+  const idx = records.findIndex(
+    (item) => item.code.toUpperCase() === normalized
+  );
+  if (idx === -1) return null;
+
+  const updatedRecord: SanitaryCertificate = {
+    ...records[idx],
+    ...patchFields,
+  };
+  const nextRecords = [...records];
+  nextRecords[idx] = updatedRecord;
+  await writeLocalStore(nextRecords);
+  return updatedRecord;
 }
