@@ -1,6 +1,15 @@
 import { promises as fs } from "fs";
 import path from "path";
-import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
+import {
+  PDFArray,
+  PDFDocument,
+  PDFName,
+  PDFString,
+  StandardFonts,
+  rgb,
+  type PDFFont,
+  type PDFPage,
+} from "pdf-lib";
 import QRCode from "qrcode";
 import {
   formatLongSpanishDate,
@@ -66,6 +75,32 @@ function wrapText(
   }
   if (current) lines.push(current);
   return lines;
+}
+
+function addExternalLinkAnnotation(
+  pdfDoc: PDFDocument,
+  page: PDFPage,
+  url: string,
+  rect: [number, number, number, number]
+): void {
+  const linkAnnot = pdfDoc.context.obj({
+    Type: "Annot",
+    Subtype: "Link",
+    Rect: rect,
+    Border: [0, 0, 0],
+    A: {
+      Type: "Action",
+      S: "URI",
+      URI: PDFString.of(url),
+    },
+  });
+  const linkAnnotRef = pdfDoc.context.register(linkAnnot);
+  const existingAnnots = page.node.lookupMaybe(PDFName.of("Annots"), PDFArray);
+  if (existingAnnots) {
+    existingAnnots.push(linkAnnotRef);
+  } else {
+    page.node.set(PDFName.of("Annots"), pdfDoc.context.obj([linkAnnotRef]));
+  }
 }
 
 export async function generateCertificatePdfBuffer(
@@ -177,11 +212,11 @@ export async function generateCertificatePdfBuffer(
     }
   );
 
-  // Caja derecha de Concepto Sanitario Favorable en Azul Profundo (#08263A)
-  const actBoxW = 196;
-  const actBoxH = 60;
+  // Caja derecha de Concepto Sanitario Favorable en Azul Profundo (#08263A) con hipervínculo PDF
+  const actBoxW = 202;
+  const actBoxH = 70;
   const actBoxX = width - marginX - actBoxW;
-  const actBoxY = height - 84;
+  const actBoxY = height - 90;
   page.drawRectangle({
     x: actBoxX,
     y: actBoxY,
@@ -193,25 +228,51 @@ export async function generateCertificatePdfBuffer(
   });
   page.drawText(toWinAnsiSafe("CONCEPTO SANITARIO FAVORABLE"), {
     x: actBoxX + 10,
-    y: actBoxY + 43,
-    size: 7.4,
+    y: actBoxY + 54,
+    size: 7.2,
     font: fontBold,
     color: COLOR_IG_SKY,
   });
   page.drawText(toWinAnsiSafe("Secretaría Distrital de Salud de Bogotá"), {
     x: actBoxX + 10,
-    y: actBoxY + 28,
-    size: 8.2,
+    y: actBoxY + 41,
+    size: 8,
     font: fontRegular,
     color: COLOR_WHITE,
   });
   page.drawText(toWinAnsiSafe(`Acta No. ${certificate.healthActNumber}`), {
     x: actBoxX + 10,
-    y: actBoxY + 12,
+    y: actBoxY + 26,
     size: 10,
     font: fontBold,
     color: COLOR_WHITE,
   });
+
+  const headerActLinkLabel = toWinAnsiSafe("Descargar Concepto Sanitario (PDF)");
+  const headerActLinkSize = 7.4;
+  const headerActLinkW = fontBold.widthOfTextAtSize(
+    headerActLinkLabel,
+    headerActLinkSize
+  );
+  page.drawText(headerActLinkLabel, {
+    x: actBoxX + 10,
+    y: actBoxY + 10,
+    size: headerActLinkSize,
+    font: fontBold,
+    color: COLOR_IG_SKY,
+  });
+  page.drawLine({
+    start: { x: actBoxX + 10, y: actBoxY + 8 },
+    end: { x: actBoxX + 10 + headerActLinkW, y: actBoxY + 8 },
+    color: COLOR_IG_SKY,
+    thickness: 0.6,
+  });
+  addExternalLinkAnnotation(pdfDoc, page, BRAND.healthAuthorityPdfUrl, [
+    actBoxX,
+    actBoxY,
+    actBoxX + actBoxW,
+    actBoxY + actBoxH,
+  ]);
 
   // 2. Banda de título oficial y código único sobre superficie ig-mist
   let cursorY = height - headerHeight - 26;
@@ -409,6 +470,33 @@ export async function generateCertificatePdfBuffer(
     cursorY,
     COLOR_IG_PRIMARY
   );
+
+  // Hipervínculo clicable directo al PDF del Concepto Sanitario Favorable
+  const healthColX = marginX + contentWidth * 0.56;
+  const healthActText = toWinAnsiSafe(`Acta ${certificate.healthActNumber}`);
+  const healthActW = fontBold.widthOfTextAtSize(healthActText, 10);
+  const healthLinkText = toWinAnsiSafe("Descargar Concepto Sanitario (PDF)");
+  const healthLinkSize = 7.6;
+  const healthLinkW = fontBold.widthOfTextAtSize(healthLinkText, healthLinkSize);
+  page.drawText(healthLinkText, {
+    x: healthColX,
+    y: cursorY - 26,
+    size: healthLinkSize,
+    font: fontBold,
+    color: COLOR_IG_PRIMARY,
+  });
+  page.drawLine({
+    start: { x: healthColX, y: cursorY - 28 },
+    end: { x: healthColX + healthLinkW, y: cursorY - 28 },
+    color: COLOR_IG_PRIMARY,
+    thickness: 0.6,
+  });
+  addExternalLinkAnnotation(pdfDoc, page, BRAND.healthAuthorityPdfUrl, [
+    healthColX - 2,
+    cursorY - 30,
+    healthColX + Math.max(healthActW, healthLinkW) + 4,
+    cursorY - 4,
+  ]);
   cursorY -= 44;
   drawFieldRow(
     "FECHA DE EJECUCIÓN DEL SERVICIO",
@@ -561,13 +649,26 @@ export async function generateCertificatePdfBuffer(
   const urlText = toWinAnsiSafe(qrUrl);
   const urlFontSize = urlText.length > 44 ? 6.4 : 7;
   const urlWidth = fontRegular.widthOfTextAtSize(urlText, urlFontSize);
+  const urlX = qrBoxX + Math.max(8, (qrBoxW - urlWidth) / 2);
   page.drawText(urlText, {
-    x: qrBoxX + Math.max(8, (qrBoxW - urlWidth) / 2),
+    x: urlX,
     y: qrBoxY + 11,
     size: urlFontSize,
     font: fontRegular,
-    color: COLOR_IG_SLATE,
+    color: COLOR_IG_PRIMARY,
   });
+  page.drawLine({
+    start: { x: urlX, y: qrBoxY + 9 },
+    end: { x: urlX + Math.min(urlWidth, qrBoxW - 16), y: qrBoxY + 9 },
+    color: COLOR_IG_PRIMARY,
+    thickness: 0.5,
+  });
+  addExternalLinkAnnotation(pdfDoc, page, qrUrl, [
+    qrBoxX,
+    qrBoxY,
+    qrBoxX + qrBoxW,
+    qrBoxY + qrBoxH,
+  ]);
 
   // 7. Pie de página institucional con NAP y hash de integridad
   page.drawLine({

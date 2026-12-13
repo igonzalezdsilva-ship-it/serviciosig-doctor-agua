@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Download,
   Droplets,
+  FileCheck2,
   FileSearch,
   MessageCircle,
 } from "lucide-react";
@@ -143,9 +144,14 @@ export default async function ValidarCodigoPage({ params }: PageProps) {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <BrandLogo variant="white" href={null} />
 
-              <span className="tabular-data inline-flex items-center rounded-sm border border-ig-mid/45 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-ig-sky">
-                Concepto Sanitario Favorable · Acta {certificate.healthActNumber}
-              </span>
+              <a
+                href={BRAND.healthAuthorityPdfPath}
+                download={BRAND.healthAuthorityPdfFilename}
+                className="tabular-data inline-flex items-center gap-1.5 rounded-sm border border-ig-mid/45 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-ig-sky transition-colors hover:border-ig-sky hover:bg-white/[0.12] hover:text-white"
+              >
+                <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span>Concepto Sanitario Favorable · Acta {certificate.healthActNumber} (PDF)</span>
+              </a>
             </div>
 
             <div className="mt-6 border-t border-ig-mid/25 pt-5">
@@ -310,6 +316,20 @@ export default async function ValidarCodigoPage({ params }: PageProps) {
                   <dd className="mt-0.5 text-xs text-ig-slate">
                     {BRAND.healthAuthorityIssuer}
                   </dd>
+                  <dd className="mt-2">
+                    <a
+                      href={BRAND.healthAuthorityPdfPath}
+                      download={BRAND.healthAuthorityPdfFilename}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-ig-primary underline decoration-ig-primary/50 underline-offset-4 transition-colors hover:text-ig-abyss hover:decoration-ig-abyss"
+                    >
+                      <Download
+                        className="h-3.5 w-3.5 shrink-0"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span>Descargar Concepto Sanitario (PDF)</span>
+                    </a>
+                  </dd>
                 </div>
 
                 <div className="border-b border-ig-mid/25 pb-4">
@@ -372,6 +392,15 @@ export default async function ValidarCodigoPage({ params }: PageProps) {
                   >
                     <Download className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                     <span>Descargar PDF con QR</span>
+                  </a>
+
+                  <a
+                    href={BRAND.healthAuthorityPdfPath}
+                    download={BRAND.healthAuthorityPdfFilename}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-ig-mid/50 bg-white px-4 py-2.5 text-xs font-semibold text-ig-abyss transition-colors hover:border-ig-abyss hover:bg-ig-abyss hover:text-white"
+                  >
+                    <FileCheck2 className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Descargar Concepto Sanitario (PDF)</span>
                   </a>
 
                   {statusInfo.needsRenewalCta && (

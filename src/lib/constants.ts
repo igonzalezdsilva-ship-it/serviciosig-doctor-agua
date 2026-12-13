@@ -21,6 +21,10 @@ export const BRAND = {
   healthAuthorityDate: "2026-05-12",
   healthAuthorityDateLabel: "12 de mayo de 2026",
   healthAuthorityIssuer: "Secretaría Distrital de Salud de Bogotá",
+  healthAuthorityPdfPath: "/docs/concepto-sanitario-SQ07C-006270.pdf",
+  healthAuthorityPdfUrl:
+    "https://serviciosig.co/docs/concepto-sanitario-SQ07C-006270.pdf",
+  healthAuthorityPdfFilename: "Concepto-Sanitario-SQ07C-006270.pdf",
   technicalDirector: "Ing. Ivan David Gonzalez Silva",
   validityMonths: 6,
   areaServed: [
