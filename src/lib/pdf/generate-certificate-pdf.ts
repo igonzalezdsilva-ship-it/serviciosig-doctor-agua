@@ -28,6 +28,13 @@ const LOGO_PATH = path.join(
   "logo-servicios-ig.png"
 );
 
+const SIGNATURE_PATH = path.join(
+  process.cwd(),
+  "src",
+  "assets",
+  "firma-ivan-gonzalez.png"
+);
+
 function toWinAnsiSafe(input: string): string {
   return input
     .replace(/[\u2018\u2019]/g, "'")
@@ -87,7 +94,6 @@ export async function generateCertificatePdfBuffer(
 
   const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
   const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-  const fontItalic = await pdfDoc.embedFont(StandardFonts.HelveticaOblique);
 
   // 1. Encabezado corporativo limpio sobre blanco con logotipo PNG oficial de SERVICIOS IG
   const headerHeight = 108;
@@ -467,41 +473,9 @@ export async function generateCertificatePdfBuffer(
   const qrBoxX = marginX + contentWidth - qrBoxW;
   const qrBoxY = bottomZoneTop - qrBoxH;
 
-  // Bloque de firma a la izquierda
+  // Bloque de firma real manuscrita a la izquierda
   const sigX = marginX;
   const sigLineY = bottomZoneTop - 84;
-
-  page.drawLine({
-    start: { x: sigX + 12, y: sigLineY + 26 },
-    end: { x: sigX + 34, y: sigLineY + 42 },
-    color: COLOR_IG_ABYSS,
-    thickness: 1.4,
-  });
-  page.drawLine({
-    start: { x: sigX + 34, y: sigLineY + 42 },
-    end: { x: sigX + 52, y: sigLineY + 18 },
-    color: COLOR_IG_ABYSS,
-    thickness: 1.4,
-  });
-  page.drawLine({
-    start: { x: sigX + 52, y: sigLineY + 18 },
-    end: { x: sigX + 94, y: sigLineY + 34 },
-    color: COLOR_IG_ABYSS,
-    thickness: 1.3,
-  });
-  page.drawLine({
-    start: { x: sigX + 94, y: sigLineY + 34 },
-    end: { x: sigX + 158, y: sigLineY + 22 },
-    color: COLOR_IG_ABYSS,
-    thickness: 1.1,
-  });
-  page.drawText(toWinAnsiSafe("Firma autorizada · Dirección Técnica"), {
-    x: sigX + 12,
-    y: sigLineY + 6,
-    size: 7.5,
-    font: fontItalic,
-    color: COLOR_IG_SLATE,
-  });
 
   page.drawLine({
     start: { x: sigX, y: sigLineY },
@@ -509,6 +483,28 @@ export async function generateCertificatePdfBuffer(
     color: COLOR_IG_ABYSS,
     thickness: 0.9,
   });
+
+  try {
+    const signatureBytes = await fs.readFile(SIGNATURE_PATH);
+    const signatureImage = await pdfDoc.embedPng(signatureBytes);
+    const maxSigWidth = 188;
+    const maxSigHeight = 72;
+    const scale = Math.min(
+      maxSigWidth / signatureImage.width,
+      maxSigHeight / signatureImage.height
+    );
+    const drawWidth = signatureImage.width * scale;
+    const drawHeight = signatureImage.height * scale;
+
+    page.drawImage(signatureImage, {
+      x: sigX + 6,
+      y: sigLineY + 4,
+      width: drawWidth,
+      height: drawHeight,
+    });
+  } catch {
+    // Si no estuviera disponible el archivo, la línea de firma permanece limpia.
+  }
   page.drawText(toWinAnsiSafe(certificate.supervisorName), {
     x: sigX,
     y: sigLineY - 16,
