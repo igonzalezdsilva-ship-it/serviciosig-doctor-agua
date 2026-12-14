@@ -1,4 +1,4 @@
-import { BRAND } from "@/lib/constants";
+import { BRAND, ROUTES } from "@/lib/constants";
 import { NORMATIVE_FAQS } from "@/lib/faq-data";
 
 export function buildLocalBusinessSchema() {
@@ -65,6 +65,7 @@ export function buildLocalBusinessSchema() {
             "@type": "Service",
             name: "Lavado y Desinfección de Tanques de Agua Potable (Aéreos, Subterráneos y Membrana PVC)",
             serviceType: "Lavado y desinfección de tanques de agua potable",
+            url: `${BRAND.siteUrl}${ROUTES.tankWashingBogota}`,
             provider: {
               "@id": `${BRAND.siteUrl}/#organization`,
             },
@@ -79,6 +80,7 @@ export function buildLocalBusinessSchema() {
             "@type": "Service",
             name: "Mantenimiento Preventivo y Correctivo de Sistemas Hidroneumáticos y Motobombas",
             serviceType: "Mantenimiento de motobombas y sistemas hidroneumáticos",
+            url: `${BRAND.siteUrl}${ROUTES.pumpMaintenanceBogota}`,
             provider: {
               "@id": `${BRAND.siteUrl}/#organization`,
             },
@@ -93,6 +95,7 @@ export function buildLocalBusinessSchema() {
             "@type": "Service",
             name: "Montajes Hidráulicos Completos",
             serviceType: "Montajes e instalaciones hidráulicas",
+            url: `${BRAND.siteUrl}${ROUTES.pumpMaintenanceBogota}`,
             provider: {
               "@id": `${BRAND.siteUrl}/#organization`,
             },

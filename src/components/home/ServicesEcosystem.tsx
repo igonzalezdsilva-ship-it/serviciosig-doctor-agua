@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowDown, Check, Droplets, Gauge } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Droplets, Gauge } from "lucide-react";
 import { ParamoPhoto } from "@/components/ui/ParamoPhoto";
+import { ROUTES } from "@/lib/constants";
 import { resolveParamoPhoto } from "@/lib/paramo-media";
 
 const TANK_SCOPE = [
@@ -114,13 +115,20 @@ export function ServicesEcosystem() {
               ))}
             </ul>
 
-            <div className="mt-auto pt-9">
+            <div className="mt-auto flex flex-wrap items-center gap-3 pt-9">
               <Link
                 href="#cotizar"
                 className="inline-flex items-center gap-2 rounded-md bg-ig-primary px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-ig-abyss"
               >
                 <span>Cotizar lavado de tanques</span>
                 <ArrowDown className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+              <Link
+                href={ROUTES.tankWashingBogota}
+                className="inline-flex items-center gap-1.5 rounded-md border border-ig-mid/45 bg-white px-4 py-3 text-sm font-medium text-ig-abyss transition-colors hover:border-ig-abyss hover:bg-ig-mist"
+              >
+                <span>Ver protocolo y normativa</span>
+                <ArrowUpRight className="h-4 w-4 text-ig-primary" strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
           </article>
@@ -162,13 +170,20 @@ export function ServicesEcosystem() {
               ))}
             </ul>
 
-            <div className="mt-auto pt-9">
+            <div className="mt-auto flex flex-wrap items-center gap-3 pt-9">
               <Link
                 href="#cotizar"
                 className="inline-flex items-center gap-2 rounded-md border border-ig-abyss bg-white px-5 py-3 text-sm font-medium text-ig-abyss transition-colors hover:bg-ig-abyss hover:text-white"
               >
                 <span>Cotizar mantenimiento</span>
                 <ArrowDown className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+              <Link
+                href={ROUTES.pumpMaintenanceBogota}
+                className="inline-flex items-center gap-1.5 rounded-md border border-ig-mid/40 bg-white px-4 py-3 text-sm font-medium text-ig-abyss transition-colors hover:border-ig-primary hover:text-ig-primary"
+              >
+                <span>Ver alcance técnico</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
           </article>

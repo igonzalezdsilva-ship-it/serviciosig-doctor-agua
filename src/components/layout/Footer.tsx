@@ -47,6 +47,22 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
+                    href={ROUTES.tankWashingBogota}
+                    className="transition-colors hover:text-white"
+                  >
+                    Lavado de tanques en Bogotá
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={ROUTES.pumpMaintenanceBogota}
+                    className="transition-colors hover:text-white"
+                  >
+                    Motobombas e hidroneumáticos
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/#guia-normativa"
                     className="transition-colors hover:text-white"
                   >

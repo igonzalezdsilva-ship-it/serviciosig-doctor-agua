@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BRAND } from "@/lib/constants";
+import { BRAND, ROUTES } from "@/lib/constants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -12,7 +12,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${BRAND.siteUrl}/validar`,
+      url: `${BRAND.siteUrl}${ROUTES.tankWashingBogota}`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${BRAND.siteUrl}${ROUTES.pumpMaintenanceBogota}`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${BRAND.siteUrl}${ROUTES.validate}`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.85,

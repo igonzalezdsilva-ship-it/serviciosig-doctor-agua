@@ -27,12 +27,18 @@ const STEP_NUMBER =
 const INPUT =
   "tabular-data mt-2.5 w-full rounded-md border border-ig-mid/35 bg-white px-3.5 py-3 text-sm text-ig-abyss placeholder:text-ig-slate/70 transition-colors focus:border-ig-primary focus:outline-none";
 
-export function QuickQuoteForm() {
+export interface QuickQuoteFormProps {
+  defaultNeedsPumps?: boolean;
+}
+
+export function QuickQuoteForm({
+  defaultNeedsPumps = false,
+}: QuickQuoteFormProps) {
   const [buildingType, setBuildingType] = useState<string>(BUILDING_TYPES[0]);
   const [tankCount, setTankCount] = useState("1");
   const [tankLocation, setTankLocation] = useState<TankLocation>("subterraneo");
   const [capacity, setCapacity] = useState("");
-  const [needsPumps, setNeedsPumps] = useState(false);
+  const [needsPumps, setNeedsPumps] = useState(defaultNeedsPumps);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 

@@ -60,6 +60,8 @@ export const NAV_LINKS = [
 
 export const ROUTES = {
   home: "/",
+  tankWashingBogota: "/lavado-de-tanques-bogota",
+  pumpMaintenanceBogota: "/mantenimiento-motobombas-bogota",
   validate: "/validar",
   validateCode: (code: string) => `/validar/${encodeURIComponent(code.trim())}`,
   adminCertificates: "/admin/certificados",
