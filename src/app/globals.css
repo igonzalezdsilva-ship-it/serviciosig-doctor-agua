@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 :root {
+  /* Tipografía corporativa */
+  --font-jakarta: "Plus Jakarta Sans";
+  --font-inter: "Inter";
   /* Sistema Cromático Corporativo — SERVICIOS IG SAS (Doctor Agua) */
   --color-ig-primary: #0B84C6;
   --color-ig-abyss: #08263A;
