@@ -283,6 +283,44 @@ export default function NormativaPage() {
             </p>
           </section>
 
+          {/* Enlaces a guías técnicas complementarias */}
+          <section
+            aria-label="Más guías técnicas para administradores"
+            className="grid gap-4 border-t border-ig-mid/25 pt-9 sm:grid-cols-2"
+          >
+            <Link
+              href={ROUTES.normativaChecklist}
+              className="group rounded-md border border-ig-mid/30 bg-ig-mist/70 p-5 transition-colors hover:border-ig-primary hover:bg-white"
+            >
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-ig-primary">
+                Guía práctica · Inspección
+              </p>
+              <h3 className="mt-1.5 font-heading text-base font-bold text-ig-abyss group-hover:text-ig-primary">
+                Checklist de Inspección de la Secretaría de Salud de Bogotá
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-ig-slate">
+                Los 8 puntos documentales y físicos que revisan los inspectores
+                en conjuntos, colegios, hoteles y clínicas.
+              </p>
+            </Link>
+
+            <Link
+              href={ROUTES.normativaCostos}
+              className="group rounded-md border border-ig-mid/30 bg-ig-mist/70 p-5 transition-colors hover:border-ig-primary hover:bg-white"
+            >
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-ig-primary">
+                Guía de presupuesto B2B
+              </p>
+              <h3 className="mt-1.5 font-heading text-base font-bold text-ig-abyss group-hover:text-ig-primary">
+                ¿Cuánto cuesta el lavado de tanques de agua potable en Bogotá?
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-ig-slate">
+                Factores técnicos de cotización y entregables obligatorios para
+                aprobar en consejo de administración.
+              </p>
+            </Link>
+          </section>
+
           {/* Enlaces internos a páginas de servicios */}
           <section
             aria-label="Servicios relacionados"

@@ -63,6 +63,8 @@ export const ROUTES = {
   tankWashingBogota: "/lavado-de-tanques-bogota",
   pumpMaintenanceBogota: "/mantenimiento-motobombas-bogota",
   normativa: "/normativa",
+  normativaChecklist: "/normativa/checklist-inspeccion-secretaria-salud-bogota",
+  normativaCostos: "/normativa/cuanto-cuesta-lavado-tanques-agua-bogota",
   validate: "/validar",
   validateCode: (code: string) => `/validar/${encodeURIComponent(code.trim())}`,
   adminCertificates: "/admin/certificados",
