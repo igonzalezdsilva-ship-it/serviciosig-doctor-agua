@@ -15,9 +15,12 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate -mt-20 flex min-h-[100svh] flex-col overflow-hidden bg-ig-abyss pt-20"
     >
-      {/* Fotografías reales del páramo en colores naturales */}
+      {/* Fotografías reales del páramo en colores naturales (WebP optimizado + fallback JPG) */}
       <ParamoPhoto
         src="/images/paramo/hero-paramo.jpg"
+        webpSrc="/images/paramo/hero-paramo.webp"
+        width={1600}
+        height={721}
         alt="Páramo del altiplano cundiboyacense, fuente de agua potable protegida por Doctor Agua en Bogotá"
         priority
         fallbackTone="dark"
@@ -27,6 +30,9 @@ export function Hero() {
       />
       <ParamoPhoto
         src={mobileHeroSrc}
+        webpSrc="/images/paramo/agua-de-vida.webp"
+        width={960}
+        height={2131}
         alt="Páramo del altiplano cundiboyacense, fuente de agua potable protegida por Doctor Agua en Bogotá"
         priority
         fallbackTone="dark"

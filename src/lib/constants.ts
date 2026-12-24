@@ -54,7 +54,7 @@ export const NAV_LINKS = [
   { label: "Servicios", href: "/#servicios" },
   { label: "Propósito", href: "/#proposito" },
   { label: "Sectores", href: "/#sectores" },
-  { label: "Guía", href: "/#guia-normativa" },
+  { label: "Normativa", href: "/normativa" },
   { label: "Cotizador", href: "/#cotizar" },
 ] as const;
 
@@ -62,6 +62,7 @@ export const ROUTES = {
   home: "/",
   tankWashingBogota: "/lavado-de-tanques-bogota",
   pumpMaintenanceBogota: "/mantenimiento-motobombas-bogota",
+  normativa: "/normativa",
   validate: "/validar",
   validateCode: (code: string) => `/validar/${encodeURIComponent(code.trim())}`,
   adminCertificates: "/admin/certificados",

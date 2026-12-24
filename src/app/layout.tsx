@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
@@ -24,22 +25,22 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND.siteUrl),
   title: {
-    default: `${BRAND.napName} | Lavado de Tanques de Agua Potable y Motobombas en Bogotá`,
+    default: `${BRAND.napName} | Lavado y Desinfección de Tanques de Agua Potable en Bogotá`,
     template: `%s | ${BRAND.napName}`,
   },
   description:
-    `${BRAND.napSummary}. Lavado y desinfección de tanques de agua potable (aéreos, subterráneos y membrana PVC) con Concepto Sanitario Favorable Acta ${BRAND.healthAuthorityAct}, mantenimiento de motobombas y sistemas hidroneumáticos en Bogotá y la Sabana.`,
+    `Empresa con Concepto Sanitario Favorable de la Secretaría de Salud de Bogotá (Acta ${BRAND.healthAuthorityAct}). Lavado y desinfección de tanques de agua potable en Bogotá, mantenimiento de motobombas y sistemas hidroneumáticos, y certificado con validación QR.`,
   alternates: {
     canonical: "/",
   },
   keywords: [
+    "lavado y desinfección de tanques de agua potable en Bogotá",
+    "empresa con concepto sanitario Secretaría de Salud Bogotá",
+    "certificado de lavado de tanques con validación QR",
+    "mantenimiento de motobombas y sistemas hidroneumáticos en Bogotá",
     "lavado de tanques de agua potable Bogotá",
-    "desinfección de tanques de agua potable Bogotá",
-    "mantenimiento sistemas hidroneumáticos Bogotá",
-    "mantenimiento preventivo motobombas Bogotá",
-    "certificado lavado de tanques Secretaría de Salud Bogotá",
-    "concepto sanitario favorable lavado de tanques",
-    "montajes hidráulicos Bogotá",
+    "concepto sanitario favorable Acta SQ07C-006270",
+    "Decreto 1575 de 2007 Resolución 2190 de 1991",
     "Servicios IG SAS",
     "Doctor Agua",
   ],
@@ -48,13 +49,13 @@ export const metadata: Metadata = {
     locale: "es_CO",
     url: BRAND.siteUrl,
     siteName: BRAND.napName,
-    title: `${BRAND.napName} | Lavado de Tanques y Motobombas en Bogotá D.C.`,
-    description: `${BRAND.napSummary}. Concepto Sanitario Favorable Acta ${BRAND.healthAuthorityAct} de la Secretaría Distrital de Salud de Bogotá.`,
+    title: `${BRAND.napName} | Lavado y Desinfección de Tanques de Agua Potable en Bogotá`,
+    description: `Concepto Sanitario Favorable Acta ${BRAND.healthAuthorityAct} (Secretaría de Salud de Bogotá). Lavado de tanques, mantenimiento de motobombas e hidroneumáticos y certificado con validación QR.`,
     images: [
       {
-        url: "/images/paramo/hero-paramo.jpg",
-        width: 1200,
-        height: 630,
+        url: "/images/paramo/hero-paramo.webp",
+        width: 1600,
+        height: 721,
         alt: "Páramo del altiplano cundiboyacense, fuente de agua potable protegida por Doctor Agua en Bogotá",
       },
     ],
@@ -62,8 +63,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${BRAND.napName} | Lavado de Tanques y Motobombas en Bogotá`,
-    description: `${BRAND.napSummary}. Certificación sanitaria verificable por código QR.`,
-    images: ["/images/paramo/hero-paramo.jpg"],
+    description: `Concepto Sanitario Favorable Acta ${BRAND.healthAuthorityAct}. Certificación sanitaria verificable por código QR.`,
+    images: ["/images/paramo/hero-paramo.webp"],
   },
 };
 
@@ -88,6 +89,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-white font-sans text-ig-abyss antialiased">
+        <GoogleAnalytics />
         <a
           href="#contenido-principal"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-ig-abyss focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"

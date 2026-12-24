@@ -6,7 +6,13 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/validar"],
+        allow: [
+          "/",
+          "/lavado-de-tanques-bogota",
+          "/mantenimiento-motobombas-bogota",
+          "/normativa",
+          "/validar",
+        ],
         disallow: ["/admin", "/admin/", "/api/admin/"],
       },
     ],

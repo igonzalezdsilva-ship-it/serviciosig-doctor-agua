@@ -5,9 +5,13 @@ import { ImageOff } from "lucide-react";
 
 interface ParamoPhotoProps {
   src: string;
+  /** Versión WebP optimizada servida en <picture> con fallback automático a src (.jpg). */
+  webpSrc?: string;
   /** Fotografía local alternativa si el archivo principal aún no está en public/images/paramo/. */
   fallbackSrc?: string;
   alt: string;
+  width?: number;
+  height?: number;
   className?: string;
   imgClassName?: string;
   priority?: boolean;
@@ -18,8 +22,11 @@ interface ParamoPhotoProps {
 
 export function ParamoPhoto({
   src,
+  webpSrc,
   fallbackSrc,
   alt,
+  width,
+  height,
   className = "",
   imgClassName = "",
   priority = false,
@@ -74,15 +81,20 @@ export function ParamoPhoto({
           )}
         </div>
       ) : (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img
-          src={activeSrc}
-          alt={alt}
-          loading={priority ? "eager" : "lazy"}
-          decoding={priority ? "sync" : "async"}
-          onError={handleError}
-          className={`h-full w-full object-cover ${imgClassName}`}
-        />
+        <picture className="block h-full w-full">
+          {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+          <img
+            src={activeSrc}
+            alt={alt}
+            width={width}
+            height={height}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+            decoding={priority ? "sync" : "async"}
+            onError={handleError}
+            className={`h-full w-full object-cover ${imgClassName}`}
+          />
+        </picture>
       )}
     </div>
   );

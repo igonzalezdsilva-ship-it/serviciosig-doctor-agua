@@ -10,8 +10,33 @@ import { listCertificates } from "@/lib/db/certificates-repo";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Validar Certificado Sanitario",
-  description: `Portal oficial de verificación de certificados sanitarios de lavado y desinfección de tanques emitidos por ${BRAND.napName} en Bogotá.`,
+  title: "Validar Certificado de Lavado de Tanques con QR",
+  description: `Portal oficial de verificación QR de certificados sanitarios de lavado y desinfección de tanques de agua potable emitidos por ${BRAND.napName} en Bogotá (Concepto Sanitario Favorable Acta ${BRAND.healthAuthorityAct}).`,
+  alternates: {
+    canonical: ROUTES.validate,
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    url: `${BRAND.siteUrl}${ROUTES.validate}`,
+    siteName: BRAND.napName,
+    title: `Portal Oficial de Validación QR | ${BRAND.napName}`,
+    description: `Verifica en línea la autenticidad y vigencia semestral de certificados de lavado y desinfección de tanques en Bogotá (Acta ${BRAND.healthAuthorityAct}).`,
+    images: [
+      {
+        url: "/images/paramo/hero-paramo.webp",
+        width: 1600,
+        height: 721,
+        alt: "Portal oficial de validación de certificados sanitarios Doctor Agua — SERVICIOS IG S.A.S.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Validar Certificado Sanitario QR | ${BRAND.napName}`,
+    description: `Consulta pública de certificados de lavado de tanques de agua potable en Bogotá (Acta ${BRAND.healthAuthorityAct}).`,
+    images: ["/images/paramo/hero-paramo.webp"],
+  },
 };
 
 export default async function ValidarPage() {

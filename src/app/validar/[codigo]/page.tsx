@@ -19,7 +19,8 @@ import {
   formatLongSpanishDate,
   getCertificateValidationUrl,
 } from "@/lib/certificates";
-import { BRAND, getWhatsAppUrl, ROUTES } from "@/lib/constants";
+import { TrackedWhatsAppLink } from "@/components/ui/TrackedWhatsAppLink";
+import { BRAND, ROUTES } from "@/lib/constants";
 import { getCertificateByCode } from "@/lib/db/certificates-repo";
 
 export const dynamic = "force-dynamic";
@@ -77,17 +78,15 @@ export default async function ValidarCodigoPage({ params }: PageProps) {
                 <span>Consultar otro código</span>
               </Link>
 
-              <a
-                href={getWhatsAppUrl(
-                  `Hola ${BRAND.technicalDirector}, necesito verificar la autenticidad del certificado con código ${normalizedCode}.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TrackedWhatsAppLink
+                location="validar"
+                label="validar_no_encontrado_whatsapp"
+                customMessage={`Hola ${BRAND.technicalDirector}, necesito verificar la autenticidad del certificado con código ${normalizedCode}.`}
                 className="inline-flex items-center justify-center gap-2 rounded-md border border-ig-mid/40 bg-white px-5 py-2.5 text-sm font-medium text-ig-abyss transition-colors hover:bg-ig-mist"
               >
                 <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 <span>Validar por WhatsApp</span>
-              </a>
+              </TrackedWhatsAppLink>
             </div>
           </div>
         </div>

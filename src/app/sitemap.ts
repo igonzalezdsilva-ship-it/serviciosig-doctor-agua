@@ -24,6 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${BRAND.siteUrl}${ROUTES.normativa}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${BRAND.siteUrl}${ROUTES.validate}`,
       lastModified,
       changeFrequency: "weekly",

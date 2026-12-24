@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Globe, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Globe, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { TrackedWhatsAppLink } from "@/components/ui/TrackedWhatsAppLink";
 import { BRAND, ROUTES } from "@/lib/constants";
 
 export function Footer() {
@@ -63,10 +64,10 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/#guia-normativa"
+                    href={ROUTES.normativa}
                     className="transition-colors hover:text-white"
                   >
-                    Guía normativa y técnica
+                    Guía normativa 2026–2027
                   </Link>
                 </li>
                 <li>
@@ -133,6 +134,20 @@ export function Footer() {
                   >
                     Tel: {BRAND.phoneLocal}
                   </a>
+                </p>
+                <p className="flex items-center gap-2.5">
+                  <MessageCircle
+                    className="h-4 w-4 shrink-0 text-ig-sky"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <TrackedWhatsAppLink
+                    location="footer"
+                    label="footer_whatsapp"
+                    className="tabular-data transition-colors hover:text-white"
+                  >
+                    WhatsApp: {BRAND.phoneLocal}
+                  </TrackedWhatsAppLink>
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Globe

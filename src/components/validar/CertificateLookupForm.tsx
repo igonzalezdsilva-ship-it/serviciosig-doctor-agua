@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
+import { trackCertificateLookup } from "@/lib/analytics";
 import { ROUTES } from "@/lib/constants";
 
 export function CertificateLookupForm() {
@@ -20,6 +21,7 @@ export function CertificateLookupForm() {
       return;
     }
     setError(null);
+    trackCertificateLookup(cleaned);
     router.push(ROUTES.validateCode(cleaned));
   }
 

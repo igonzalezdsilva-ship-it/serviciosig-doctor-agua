@@ -74,6 +74,9 @@ export function AguaDeVida() {
             <figure className="col-span-12 min-w-0 sm:col-span-7">
               <ParamoPhoto
                 src="/images/paramo/agua-de-vida.jpg"
+                webpSrc="/images/paramo/agua-de-vida.webp"
+                width={960}
+                height={2131}
                 alt="Agua pura corriendo entre musgos y frailejones del páramo cundiboyacense, fuente de vida protegida por Doctor Agua en Bogotá"
                 sizes="(min-width: 1024px) 38vw, (min-width: 640px) 58vw, 100vw"
                 className="aspect-[4/5] w-full rounded-sm border border-ig-mid/20"
@@ -87,6 +90,9 @@ export function AguaDeVida() {
             <figure className="col-span-12 min-w-0 sm:col-span-5 sm:mt-24">
               <ParamoPhoto
                 src="/images/paramo/nacimiento-paramo.jpg"
+                webpSrc="/images/paramo/nacimiento-paramo.webp"
+                width={900}
+                height={1998}
                 alt="Nacimiento de agua potable en el páramo del altiplano cundiboyacense que abastece a Bogotá y la Sabana"
                 sizes="(min-width: 1024px) 24vw, (min-width: 640px) 42vw, 100vw"
                 className="aspect-[4/5] w-full rounded-sm border border-ig-mid/20 sm:aspect-[3/4]"

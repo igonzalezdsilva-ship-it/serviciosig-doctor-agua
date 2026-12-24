@@ -55,12 +55,20 @@ export function NormativeFaqSection() {
                   </strong>{" "}
                   ({BRAND.healthAuthorityIssuer}, {BRAND.healthAuthorityDateLabel}).
                 </p>
-                <Link
-                  href={ROUTES.validate}
-                  className="mt-3 inline-flex font-medium text-ig-primary underline hover:text-ig-abyss"
-                >
-                  Validar un certificado por código QR
-                </Link>
+                <div className="mt-3 flex flex-col gap-1.5">
+                  <Link
+                    href={ROUTES.validate}
+                    className="inline-flex font-medium text-ig-primary underline hover:text-ig-abyss"
+                  >
+                    Validar un certificado por código QR
+                  </Link>
+                  <Link
+                    href={ROUTES.normativa}
+                    className="inline-flex font-medium text-ig-primary underline hover:text-ig-abyss"
+                  >
+                    Leer Guía Normativa 2026–2027 completa
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

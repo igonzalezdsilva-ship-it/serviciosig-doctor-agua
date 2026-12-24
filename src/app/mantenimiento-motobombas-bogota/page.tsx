@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 import { QuickQuoteForm } from "@/components/home/QuickQuoteForm";
 import { ParamoPhoto } from "@/components/ui/ParamoPhoto";
-import { BRAND, getWhatsAppUrl, ROUTES } from "@/lib/constants";
+import { TrackedWhatsAppLink } from "@/components/ui/TrackedWhatsAppLink";
+import { BRAND, ROUTES } from "@/lib/constants";
 import {
   buildPumpMaintenancePageSchemas,
   PUMP_MAINTENANCE_FAQS,
@@ -186,10 +187,9 @@ export default function MantenimientoMotobombasBogotaPage() {
                   <ArrowDown className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 </a>
 
-                <a
-                  href={getWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <TrackedWhatsAppLink
+                  location="service_page"
+                  label="motobombas_whatsapp_tecnico"
                   className="inline-flex items-center gap-2 rounded-md border border-ig-mid/45 bg-white px-5 py-3.5 text-sm font-medium text-ig-abyss transition-colors hover:border-ig-abyss hover:bg-ig-mist"
                 >
                   <MessageCircle
@@ -198,7 +198,7 @@ export default function MantenimientoMotobombasBogotaPage() {
                     aria-hidden="true"
                   />
                   <span>WhatsApp técnico ({BRAND.phoneLocal})</span>
-                </a>
+                </TrackedWhatsAppLink>
 
                 <Link
                   href={ROUTES.tankWashingBogota}

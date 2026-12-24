@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Check, Copy, MessageCircle } from "lucide-react";
+import { trackQuoteSubmit, trackWhatsAppClick } from "@/lib/analytics";
 import { BRAND, getWhatsAppUrl } from "@/lib/constants";
 
 const BUILDING_TYPES = [
@@ -86,6 +87,14 @@ export function QuickQuoteForm({
     }
 
     setError(null);
+    trackQuoteSubmit({
+      buildingType,
+      tankCount: count,
+      tankLocation,
+      capacityM3: capacity.trim() || undefined,
+      needsPumps,
+    });
+    trackWhatsAppClick("cotizador", "submit_cotizador_whatsapp");
     void copySummary();
     window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
   }
