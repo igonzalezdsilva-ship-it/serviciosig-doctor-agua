@@ -26,7 +26,7 @@ export function trackEvent(
   eventName: string,
   params: Record<string, string | number | boolean | undefined> = {}
 ): void {
-  if (typeof window === "undefined" || typeof window.gtag !== "function") {
+  if (typeof window === "undefined") {
     return;
   }
   const cleanParams: Record<string, string | number | boolean> = {};
@@ -35,7 +35,12 @@ export function trackEvent(
       cleanParams[key] = value;
     }
   }
-  window.gtag("event", eventName, cleanParams);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, cleanParams);
+  }
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({ event: eventName, ...cleanParams });
+  }
 }
 
 export function trackWhatsAppClick(
